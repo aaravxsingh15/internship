@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.pt
+*.zip
+/datasets/
+/DOTAv1/
+/DOTA/
+/out/
+/results/
+/runs/
+/skywatch/
+/dota_defence.yaml
+.ipynb_checkpoints/
