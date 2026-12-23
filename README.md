@@ -5,6 +5,8 @@ changed between two dates. Built with YOLOv8-OBB (rotated bounding boxes) and th
 
 Def-Space Winter Internship 2026 · Module: AI/ML for Defence, Space Technology Applications and Earth Observation
 
+**Live site: https://skywatch-henna.vercel.app**
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaravxsingh15/internship/blob/main/notebooks/train_colab.ipynb)
 
 ![187 objects detected in a harbour](examples/output/boats_detections.jpg)
