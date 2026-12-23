@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyWatch</title>
+<meta name="description" content="Count ships, aircraft and vehicles in satellite and aerial images, and see what changed between two dates. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2b2b'/%3E%3Cpath d='M9 19 19 6l5 4-10 13z' fill='none' stroke='%23ffc800' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="./">SkyWatch</a>
+  <nav><a href="#how">How it works</a><a href="#limits">Limits</a><a href="https://github.com/aaravxsingh15/internship">Code on GitHub</a></nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Count ships, aircraft and vehicles from above</h1>
+    <p>Open a satellite or aerial photo. The detector runs in your browser, so the photo never leaves your device.</p>
+  </section>
+
+  <section class="work" id="work" aria-label="Detector">
+    <div class="stage">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button id="modeDetect" aria-pressed="true">One photo</button>
+          <button id="modeCompare" aria-pressed="false">Compare two dates</button>
+        </div>
+        <div class="seg" id="dates" role="group" aria-label="Date shown" hidden>
+          <button id="showA" aria-pressed="false">Before</button>
+          <button id="showB" aria-pressed="true">After</button>
+        </div>
+      </div>
+      <div class="view" id="view">
+        <div class="scene" id="scene">
+          <img id="photo" src="samples/harbour.jpg" width="1920" height="1080" alt="Photo being analysed">
+          <svg id="boxes" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        </div>
+        <p class="drop">Drop the photo to open it</p>
+      </div>
+      <div class="status"><p id="status" role="status">Loading the sample result…</p><progress id="progress" max="1" value="0" hidden></progress><button id="cancel" class="quiet" hidden>Cancel</button></div>
+    </div>
+
+    <aside class="panel">
+      <div id="openOne">
+        <button id="open" class="main">Open a photo</button>
+        <button id="sample" class="quiet">Run the sample harbour</button>
+      </div>
+      <div id="openTwo" hidden>
+        <button id="openA" class="line"><span>Before</span><b id="nameA">Choose a photo</b></button>
+        <button id="openB" class="line"><span>After</span><b id="nameB">Choose a photo</b></button>
+        <button id="run" class="main" disabled>Compare photos</button>
+        <button id="samplePair" class="quiet">Try the simulated pair</button>
+      </div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+      <div id="results">
+        <p class="total"><strong id="total">–</strong> <span id="totalLabel">objects</span></p>
+        <div id="counts"></div>
+        <div class="field" id="confField"><label for="conf">Minimum confidence <output id="confOut">25%</output></label><input type="range" id="conf" min="25" max="90" step="5" value="25"></div>
+        <div class="field" id="distField" hidden><label for="dist">Same object if it moved less than <output id="distOut">10 px</output></label><input type="range" id="dist" min="2" max="60" step="1" value="10"></div>
+        <button id="csv" class="quiet">Download as CSV</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How a scene is read</h2>
+    <ol>
+      <li><h3>Cut into tiles</h3><p>The photo becomes 1024-pixel tiles that overlap by 200, so small objects keep their full detail.</p></li>
+      <li><h3>Detect in each tile</h3><p>YOLOv8-OBB, trained on the DOTA aerial dataset, draws rotated boxes that fit tightly parked objects.</p></li>
+      <li><h3>Merge the tiles</h3><p>Duplicates are removed. A box sliced by a tile edge gives way to the complete box next door.</p></li>
+      <li><h3>Compare dates</h3><p>Objects of the same class are paired by distance. Those without a partner are new or departed.</p></li>
+    </ol>
+  </section>
+
+  <section class="limits" id="limits">
+    <h2>What to watch for</h2>
+    <ul>
+      <li>Accuracy has not been measured yet. Every box needs a human check.</li>
+      <li>This page uses the smallest YOLOv8 model. The Python version uses a larger one, so counts differ.</li>
+      <li>Harbour areas are the least reliable class, and cloud or darkness hides everything.</li>
+      <li>To compare dates, both photos must show the same area at the same scale. GeoTIFF files need the Python version.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Student project for the Def-Space Winter Internship 2026, AI/ML for Defence, Space Technology Applications and Earth Observation.</p>
+  <p>Model and sample photo: <a href="https://github.com/ultralytics/ultralytics">Ultralytics</a> (AGPL-3.0). Training data: <a href="https://captain-whu.github.io/DOTA/">DOTA</a>. <a href="https://github.com/aaravxsingh15/internship">Source code</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

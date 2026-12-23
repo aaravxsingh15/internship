@@ -12,3 +12,6 @@ __pycache__/
 /skywatch/
 /dota_defence.yaml
 .ipynb_checkpoints/
+node_modules/
+/web/public/vendor/
+.vercel/

@@ -56,6 +56,7 @@ def main() -> None:
     print(summary.to_string(index=False))
 
     args.out.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(args.out / "simulated_date2.jpg"), later, [cv2.IMWRITE_JPEG_QUALITY, 92])
     view = later
     if len(changes):
         view = draw_detections(view, changes[changes["change"] == "new"], color=(0, 200, 0), labels=False)

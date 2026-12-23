@@ -1,0 +1,102 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(vendor/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(vendor/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(vendor/barlow-semi-condensed-600.woff2) format("woff2")}
+
+/* Harbour water, with the magenta that nautical charts use for annotations. */
+:root{color-scheme:light;--ink:#0d2b2b;--soft:#48605f;--ground:#fff;--water:#0d2b2b;--foam:#dfeae8;--rule:#c5d3d1;--mark:#b3126b;
+  --head:"Barlow Semi Condensed","Arial Narrow",sans-serif;--side:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:4px;border:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:10px var(--side)}
+.name{font:600 24px var(--head);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{padding:8px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.intro{padding:14px var(--side) 22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 48px;align-items:end}
+h1{font-size:clamp(32px,4vw,50px)}
+.intro p{color:var(--soft);max-width:46ch;font-size:17px}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--water);color:#fff}
+.stage{padding:14px 16px 14px var(--side)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px}
+.seg{display:flex;background:#ffffff1c;border-radius:5px;padding:3px}
+.seg button{background:none;padding:0 16px;min-height:40px}
+.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.view{position:relative;display:grid;place-items:center;min-height:200px}
+.scene{position:relative;line-height:0;max-width:100%}
+.scene img{display:block;width:auto;height:auto;max-width:100%;max-height:72vh}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene polygon{fill:transparent;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke}
+.scene polygon:hover{fill:color-mix(in srgb,var(--c) 40%,transparent)}
+.scene .departed{stroke-dasharray:6 4;stroke-width:3}
+.scene .fresh{stroke-width:3}
+.scene .scan{fill:#ffffff1f;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.drop{display:none;position:absolute;inset:0;place-items:center;background:#0d2b2bd9;border:3px dashed #fff;font:600 24px var(--head)}
+.view.over .drop{display:grid}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:48px;margin-top:8px}
+.status p{flex:1 1 260px}
+progress{flex:1 1 140px;height:8px;accent-color:#fff}
+
+.panel{background:var(--foam);color:var(--ink);padding:18px max(20px,2vw);display:flex;flex-direction:column;gap:20px}
+.panel>div:not(#results){display:grid;gap:8px}
+.main{background:var(--mark);color:#fff;font-weight:600;padding:0 18px;width:100%}
+.main:hover:not(:disabled){background:#8f0b54}
+.quiet{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.panel .quiet{justify-self:start}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--rule);padding:0 14px;width:100%}
+.line b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.total{display:flex;align-items:baseline;gap:8px}
+.total strong{font:600 64px/1 var(--head);font-variant-numeric:tabular-nums}
+#counts{border-top:2px solid var(--ink);margin:10px 0 16px}
+#counts label{display:grid;grid-template-columns:20px 14px 1fr auto;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);cursor:pointer}
+#counts input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+#counts i{width:14px;height:14px;background:var(--c);border:1px solid #0d2b2b80}
+#counts b{font-weight:600;font-variant-numeric:tabular-nums}
+#counts table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#counts th,#counts td{text-align:right;padding:9px 0 9px 6px;border-bottom:1px solid var(--rule);font-weight:400}
+#counts th:first-child{text-align:left;padding-left:0}
+#counts thead th{font-size:14px;color:var(--soft)}
+#counts .n,#counts .g{font-weight:600}
+.key{display:flex;gap:18px;padding-top:10px;font-size:15px}
+.key span::before{content:"";display:inline-block;width:20px;border-top:3px solid #0a8f6a;margin-right:7px;vertical-align:middle}
+.key .gone::before{border-top:3px dashed var(--mark)}
+.field{margin-bottom:10px}
+.field label{display:flex;justify-content:space-between;gap:12px}
+.field output{font-weight:600;white-space:nowrap}
+.field input{width:100%;height:32px;margin:0;accent-color:var(--mark)}
+
+.how,.limits{padding:clamp(36px,5vw,68px) var(--side)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:22px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.how li{border-top:2px solid var(--ink);padding-top:12px}
+h3{font-size:21px;margin-bottom:6px}
+.how p{color:var(--soft)}
+.limits{background:var(--foam);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px 40px}
+.limits ul{margin:0;padding-left:20px;max-width:70ch}
+.limits li+li{margin-top:10px}
+footer{background:var(--water);color:#fff;padding:26px var(--side);display:grid;gap:6px;font-size:15px}
+
+@media(max-width:900px){
+  .intro,.limits{grid-template-columns:minmax(0,1fr)}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .stage{padding:12px 16px}
+  .how ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .how ol{grid-template-columns:minmax(0,1fr)}
+  .seg{flex:1 1 100%}.seg button{flex:1;padding:0 8px}
+  .scene polygon{stroke-width:1.25}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:901px) and (pointer:fine){#counts label{min-height:36px}.panel{gap:12px}}

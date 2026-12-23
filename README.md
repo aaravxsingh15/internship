@@ -12,6 +12,19 @@ Def-Space Winter Internship 2026 · Module: AI/ML for Defence, Space Technology 
 *Real output of `infer_scene.py` with the DOTA-pretrained `yolov8s-obb.pt`: 180 ships and 7 harbour areas.
 Some boats are missed and one box on the right-hand quay is a false detection.*
 
+## Web version
+
+The site in `web/` runs the detector inside the visitor's browser with ONNX Runtime, so photos are never uploaded.
+It uses the smaller `yolov8n-obb` model, exported to ONNX at 1024 px. On the sample harbour it finds 198 objects,
+against 197 from the Python code with the same model. In the simulated comparison both find exactly the 8 removed ships.
+
+```powershell
+cd web
+npm install
+npm run dev
+npm test
+```
+
 ## How it works
 
 1. **Tile:** a large scene is cut into 1024 px tiles with 200 px overlap, so small objects keep full resolution.
@@ -50,6 +63,7 @@ On Linux or macOS use `source .venv/bin/activate` and `curl`.
 | `prepare_dota.py` | Cuts DOTA into tiles and keeps the six classes |
 | `train.py` | Fine-tunes the model and writes `results/per_class.csv` |
 | `common.py` | Image reading (PNG, JPG, GeoTIFF), tiling, drawing |
+| `web/` | Browser version of the detector and change report, deployed on Vercel |
 | `notebooks/train_colab.ipynb` | Whole training run on a free Colab GPU |
 | `examples/simulate_change.py` | Change-detection check with a known answer |
 | `tests/` | Tests that need no GPU, dataset or weights |
